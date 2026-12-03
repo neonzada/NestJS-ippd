@@ -74,7 +74,7 @@ export class TasksService {
     return task;
   }
 
-  async update(
+async update(
   id: number,
   dto: UpdateTaskDto,
 ): Promise<Task> {
@@ -86,12 +86,9 @@ export class TasksService {
   }
 
   tasks[index] = {
+    ...tasks[index],
+    ...dto,
     id,
-    descricao: dto.descricao,
-    inicio: dto.inicio,
-    fim: dto.fim,
-    status: dto.status,
-    resultado: dto.resultado,
   };
 
   await this.saveTasks(tasks);
