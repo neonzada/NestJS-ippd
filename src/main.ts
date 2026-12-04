@@ -9,7 +9,10 @@ async function bootstrap() {
   );
 
   app.useStaticAssets(join(process.cwd(), 'public'));
-
+  app.enableCors({
+    origin: '*', // or 'http://127.0.0.1:5500'
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  });
   await app.listen(3000);
 }
 
